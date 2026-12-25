@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
+<header class="kop" id="kop"><a class="merk" href="#sprong" aria-label="Call of Giamo, naar boven"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M2 18 32 42 60 2l28 40 30-24-10 48H12zM12 71h96v11H12z"/></svg>Giamo</a>
+<nav aria-label="Op deze pagina"><a href="#wie">Operators</a><a href="#wapens">Wapens</a><a href="#modi">Modi</a><a href="#maps">Maps</a><a href="#zo">Installeren</a><a href="#nieuw">Nieuw</a></nav></header>
 <main>
 <section class="sprong" id="sprong">
   <div class="lucht">
@@ -32,6 +34,24 @@
   <div class="onder"><h2>Kies wie je bent</h2><p>Dit zijn er acht. In het spel vind je er veel meer, met eigen outfits, wapens en effecten.</p></div>
 </section>
 
+<section class="film" id="film" aria-label="Beelden uit het spel">
+  <div class="scherm"><video id="video" muted loop playsinline preload="none" poster="film.webp" src="film.mp4"></video>
+    <svg class="gat" id="gat" viewBox="-60 -46 120 84" aria-hidden="true"><path fill-rule="evenodd" d="M-3000-3000h6000v6000h-6000zM-58-28-28-4 0-44 28-4 58-28 48 20h-96zM-48 25h96v11h-96z"/></svg>
+    <h2 id="filmkop">Zo speelt het</h2><button type="button" id="speel" hidden>Speel de trailer</button></div>
+</section>
+
+<section class="wapens" id="wapens">
+  <p class="wapennaam" id="wapennaam" aria-hidden="true"></p>
+  <canvas id="wapen" width="1100" height="550" tabindex="0" role="slider" aria-label="Wapen draaien" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0"></canvas>
+  <div class="rek"><div><h2>Pak hem vast</h2><p id="wapenzin"></p></div><ul id="wapenlijst"></ul></div>
+</section>
+
+<section class="modi" id="modi">
+  <h2>27 manieren om te winnen</h2>
+  <ul id="modilijst"></ul>
+  <p id="modezin" aria-live="polite"></p>
+</section>
+
 <section class="samen">
   <h2>Eén server, heel je groep</h2>
   <img src="squad.jpg" loading="lazy" width="1346" height="810" alt="Vijf operators naast elkaar in de lobby, met Giamo in zwart en goud in het midden">
@@ -44,10 +64,11 @@
 </section>
 
 <section class="zo" id="zo">
+  <div class="qr"><img src="qr.svg" width="260" height="260" alt="QR-code naar deze pagina"><p>Zit je op een pc? Scan dit met je telefoon.</p></div>
   <h2>Zo zet je hem erop</h2>
   <div class="kies"><button type="button" data-k="android" aria-pressed="true">Android</button><button type="button" data-k="iphone" aria-pressed="false">iPhone</button></div>
-  <ol data-l="android"><li>Tik onderaan op Android en wacht tot het bestand binnen is.</li><li>Open het bestand. Vraagt je telefoon om toestemming, sta installeren dan toe.</li><li>Open Call of Giamo en kies online of offline.</li></ol>
-  <ol data-l="iphone" hidden id="ios"><li>De iPhone-versie is er nog niet. Zodra hij klaar is, werkt de iPhone-knop hieronder.</li></ol>
+  <ol data-l="android"><li>Tik op de knop Android en wacht tot het bestand binnen is.</li><li>Open het bestand. Vraagt je telefoon om toestemming, sta installeren dan toe.</li><li>Open Call of Giamo en kies online of offline.</li></ol>
+  <ol data-l="iphone" hidden id="ios"><li>De iPhone-versie is er nog niet. Zodra hij klaar is, werkt de iPhone-knop.</li></ol>
 </section>
 
 <section class="teller" id="teller" aria-live="polite">
@@ -56,14 +77,20 @@
 </section>
 
 <section class="nieuw" id="nieuw"><h2>Wat er nieuw is</h2><div id="lijst"></div></section>
-<footer><p>Made by Giamo</p><p>Founder Giamo, medefounder Chupa</p></footer>
+<footer><p class="slot" aria-hidden="true">Giamo</p><p>Made by Giamo</p><p>Founder Giamo, medefounder Chupa</p><button type="button" id="beheerknop">Admin</button></footer>
 </main>
 
 <nav class="knoppen" aria-label="Downloaden">
   <a id="android" href="https://github.com/leandrogigi1210-ai/call-of-giamo/releases/latest/download/CallOfGiamo.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 2v13M5.500 9.500 12 16l6.500-6.500M3 21.500h18"/></svg><span>Android<small>Gratis downloaden</small></span></a>
   <a id="iphone" href="#zo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 2v13M5.500 9.500 12 16l6.500-6.500M3 21.500h18"/></svg><span>iPhone<small>Komt eraan</small></span></a>
 </nav>
-<div class="gestart" id="gestart" role="status"><div><b>De download is gestart</b><p id="uitleg"></p></div><button type="button" id="sluit">Sluiten</button></div>
+<div class="gestart" id="gestart" role="status"><div><b>De download is gestart</b><p id="uitleg"></p></div><img class="sheetqr" src="qr.svg" width="120" height="120" alt="QR-code naar deze pagina"><button type="button" id="sluit">Sluiten</button></div>
+<dialog id="beheer" aria-labelledby="beheerkop"><form method="dialog" id="beheerform">
+  <h2 id="beheerkop">Giamo Server</h2>
+  <div id="slot"><label for="code">Wachtwoord</label><input id="code" type="password" inputmode="numeric" autocomplete="off" required><p id="codefout" role="alert"></p><button type="submit" id="open">Openen</button></div>
+  <div id="serverlinks" hidden></div>
+  <button type="button" class="dicht" id="beheerdicht">Sluiten</button>
+</form></dialog>
 <script type="module" src="site.js"></script>
 </body>
 </html>
