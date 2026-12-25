@@ -1,0 +1,8 @@
+{
+  "android": { "url": "https://github.com/leandrogigi1210-ai/call-of-giamo/releases/latest/download/CallOfGiamo.apk", "versie": "2.3", "grootte": "806 MB" },
+  "iphone": null,
+  "updates": [
+    { "versie": "2.3", "datum": "2026-12-25", "punten": ["Spelers op Android en iPhone kunnen samen in dezelfde server.", "Het spel vindt de server op je wifi sneller en zonder code."] },
+    { "versie": "2.2", "datum": "2026-12-25", "punten": ["De battle pass kopen met diamanten werkt weer.", "Na een mislukte start zit je oude kamer niet meer in de weg.", "De lobby van Resurgence opent meteen."] }
+  ]
+}

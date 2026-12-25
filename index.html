@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Call of Giamo downloaden</title>
+<meta name="description" content="Gratis shooter voor je telefoon. Spring uit het vliegtuig, land op Giamo Island en blijf als laatste over.">
+<meta name="theme-color" content="#c20a1c">
+<meta property="og:title" content="Call of Giamo"><meta property="og:description" content="Gratis shooter voor je telefoon. Spring, land, win."><meta property="og:image" content="https://leandrogigi1210-ai.github.io/call-of-giamo/squad.jpg">
+<link rel="icon" href="icoon.png"><link rel="apple-touch-icon" href="icoon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<main>
+<section class="sprong" id="sprong">
+  <div class="lucht">
+    <canvas id="doek" aria-label="Een rood met zwarte parachute van onderaf. Als je scrolt val je op Giamo Island, waar een grote rode kroon op de grond staat."></canvas>
+    <div class="zegel" id="zegel"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M2 18 32 42 60 2l28 40 30-24-10 48H12zM12 71h96v11H12z"/></svg></div>
+    <h1 id="naam"><span>Call of</span>Giamo</h1>
+    <p class="kreet" data-v=".3" data-t=".43">Spring op Giamo Island</p>
+    <p class="kreet" data-v=".47" data-t=".6">Pak wat je vindt</p>
+    <p class="kreet" data-v=".64" data-t=".77">Land op de kroon</p>
+    <p class="hoogte" id="hoogte" aria-hidden="true"><b>1488</b> meter</p>
+  </div>
+</section>
+
+<section class="wie" id="wie" aria-label="Operators">
+  <p class="grootnaam" id="grootnaam" aria-hidden="true">Giamo</p>
+  <div class="rij" id="rij"></div>
+  <div class="onder"><h2>Kies wie je bent</h2><p>Dit zijn er acht. In het spel vind je er veel meer, met eigen outfits, wapens en effecten.</p></div>
+</section>
+
+<section class="samen">
+  <h2>Eén server, heel je groep</h2>
+  <img src="squad.jpg" loading="lazy" width="1346" height="810" alt="Vijf operators naast elkaar in de lobby, met Giamo in zwart en goud in het midden">
+  <p>Android en iPhone spelen in dezelfde lobby en je praat met elkaar in het spel. Is er niemand online, dan speel je tegen bots, ook zonder internet.</p>
+</section>
+
+<section class="maps" id="maps">
+  <div class="kijk"><img id="kaart" src="map_chupa_city.webp" width="1280" height="720" alt=""></div>
+  <div class="lijst"><h2>Twintig maps</h2><ul id="mapnamen"></ul></div>
+</section>
+
+<section class="zo" id="zo">
+  <h2>Zo zet je hem erop</h2>
+  <div class="kies"><button type="button" data-k="android" aria-pressed="true">Android</button><button type="button" data-k="iphone" aria-pressed="false">iPhone</button></div>
+  <ol data-l="android"><li>Tik onderaan op Android en wacht tot het bestand binnen is.</li><li>Open het bestand. Vraagt je telefoon om toestemming, sta installeren dan toe.</li><li>Open Call of Giamo en kies online of offline.</li></ol>
+  <ol data-l="iphone" hidden id="ios"><li>De iPhone-versie is er nog niet. Zodra hij klaar is, werkt de iPhone-knop hieronder.</li></ol>
+</section>
+
+<section class="teller" id="teller" aria-live="polite">
+  <p class="cijfers" id="cijfers"></p>
+  <p id="telzin"></p>
+</section>
+
+<section class="nieuw" id="nieuw"><h2>Wat er nieuw is</h2><div id="lijst"></div></section>
+<footer><p>Made by Giamo</p><p>Founder Giamo, medefounder Chupa</p></footer>
+</main>
+
+<nav class="knoppen" aria-label="Downloaden">
+  <a id="android" href="https://github.com/leandrogigi1210-ai/call-of-giamo/releases/latest/download/CallOfGiamo.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 2v13M5.500 9.500 12 16l6.500-6.500M3 21.500h18"/></svg><span>Android<small>Gratis downloaden</small></span></a>
+  <a id="iphone" href="#zo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 2v13M5.500 9.500 12 16l6.500-6.500M3 21.500h18"/></svg><span>iPhone<small>Komt eraan</small></span></a>
+</nav>
+<div class="gestart" id="gestart" role="status"><div><b>De download is gestart</b><p id="uitleg"></p></div><button type="button" id="sluit">Sluiten</button></div>
+<script type="module" src="site.js"></script>
+</body>
+</html>
