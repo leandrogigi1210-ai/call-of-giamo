@@ -138,7 +138,7 @@ footer{position:relative;background:#000;padding:6vh 6vw calc(var(--balk) + 5vh)
 @media (max-height:520px){#naam{font-size:min(18.9vw,30vh)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.sprong{height:420vh}}
 
-@media (max-width:900px){.rek,#modezin{grid-template-columns:1fr}.rek ul{grid-template-columns:repeat(2,1fr)}.wapens{padding-top:10vh}#wapen{width:138vw;margin-top:5vh}#modezin{min-height:7.4rem}}
+@media (max-width:900px){.rek,#modezin{grid-template-columns:1fr}.rek ul{grid-template-columns:repeat(2,1fr)}.wapens{padding-top:10vh}#wapen{width:120vw;margin-top:7vh}#modezin{min-height:7.4rem}}
 
 /* pc: a bar on top with everything in reach, downloads included */
 @media (min-width:901px){
