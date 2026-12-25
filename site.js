@@ -60,8 +60,8 @@ const dag = d => new Date(d + 'T12:00').toLocaleDateString('nl-BE', { day: 'nume
 fetch('versies.json', { cache: 'no-cache' }).then(r => r.json()).then(v => {
   if (v.android) { $('#android').href = v.android.url; $('#android small').textContent = `${v.android.versie}, ${v.android.grootte}`; }
   if (v.iphone) {
-    if (!iphone) $('#iphone').href = v.iphone.url; $('#iphone small').textContent = iphone ? 'Bekijk hoe het werkt' : `${v.iphone.versie}, ${v.iphone.grootte}`; $('#ios').replaceChildren();
-    ['Dit gaat via een computer, dat moet van Apple. Open deze pagina daar en klik op iPhone.', 'Sluit je iPhone aan met een kabel. Open Sideloadly, sleep het bestand erin en log in met je eigen Apple ID.', 'Zet op je iPhone de ontwikkelaarsmodus aan en vertrouw je Apple ID bij Instellingen, Algemeen, VPN en apparaatbeheer.', 'Na zeven dagen moet je dit herhalen. Je account in het spel blijft bestaan.'].forEach(t => $('#ios').append(el('li', t)));
+    $('#iphone').href = v.iphone.url; $('#iphone small').textContent = `${v.iphone.versie}, ${v.iphone.grootte}`; $('#ios').replaceChildren();
+    ['Tik op de knop iPhone om de game te downloaden. Installeren gaat via een computer, dat moet van Apple. Download hem dus het liefst meteen daar.', 'Sluit je iPhone aan met een kabel. Open Sideloadly, sleep het bestand erin en log in met je eigen Apple ID.', 'Zet op je iPhone de ontwikkelaarsmodus aan en vertrouw je Apple ID bij Instellingen, Algemeen, VPN en apparaatbeheer.', 'Na zeven dagen moet je dit herhalen. Je account in het spel blijft bestaan.'].forEach(t => $('#ios').append(el('li', t)));
   }
   v.updates.forEach(u => { const a = el('article'), k = el('div'), t = el('time', dag(u.datum)), l = el('ul'); t.dateTime = u.datum; k.append(el('h3', u.versie), t); u.punten.forEach(p => l.append(el('li', p))); a.append(k, l); $('#lijst').append(a); });
 }).catch(() => $('#nieuw').remove());
