@@ -1,0 +1,18 @@
+# Puts the parts from the "upload" branch back together and publishes them as a release.
+name: uitgave
+on: { push: { branches: [upload] } }
+permissions: { contents: write }
+jobs:
+  uitgave:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e; tag=$(cat tag); mkdir uit
+          for d in delen/*/; do n=$(basename "$d"); cat "$d"part.* > "uit/$n"; rm -rf "$d"; done
+          (cd uit && md5sum -c ../md5)
+          # the newest release always holds every file, so the download links never change
+          mkdir oud; gh release download --dir oud 2>/dev/null || true
+          for f in oud/*; do [ -f "$f" ] && [ ! -f "uit/$(basename "$f")" ] && mv "$f" uit/ || true; done
+          gh release view "$tag" >/dev/null 2>&1 && gh release upload "$tag" uit/* --clobber || gh release create "$tag" uit/* --target main --title "Call of Giamo $tag" --notes "Zie de site voor wat er nieuw is."
